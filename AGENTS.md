@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- AI calls live in src/lib/cv.server.ts via @lovable.dev/ai-gateway (Responses, streamed and collected server-side); why: keeps the key server-only and avoids request timeouts.
+- No backend storage: state lives in page memory only; why: v1 scope excludes login, database and history.
+- Fabrication guard: findUnsupportedTerms in src/lib/cv.ts flags job terms added to the optimized resume; why: the app must never invent qualifications.
+- PDF is built in the browser with jsPDF (dynamic import), real text in one column; why: ATS-readable and SSR-safe.
