@@ -34,3 +34,4 @@ use the editor.
 - No backend storage: state lives in page memory only; why: v1 scope excludes login, database and history.
 - Fabrication guard: findUnsupportedTerms in src/lib/cv.ts flags job terms added to the optimized resume; why: the app must never invent qualifications.
 - PDF is built in the browser with jsPDF (dynamic import), real text in one column; why: ATS-readable and SSR-safe.
+- Resume imports use dynamically loaded pdfjs-dist (local bundled worker) and mammoth browser extractRawText from user events; why: files stay in the browser and parsing libraries stay outside SSR execution.

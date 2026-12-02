@@ -14,6 +14,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScoreRing } from "@/components/cv/ScoreRing";
+import { ResumeImport } from "@/components/cv/ResumeImport";
 import { analyzeCv, optimizeCv } from "@/lib/cv.functions";
 import { cvInputSchema, type Analysis, type KeywordCategory } from "@/lib/cv";
 import { downloadResumePdf } from "@/lib/pdf";
@@ -48,6 +49,7 @@ function groupBy(items: Analysis["found"]) {
 function Index() {
   const [job, setJob] = useState("");
   const [resume, setResume] = useState("");
+  const [isImporting, setIsImporting] = useState(false);
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
   const [optimized, setOptimized] = useState<{ text: string; unsupported: string[] } | null>(null);
   const formRef = useRef<HTMLDivElement>(null);
@@ -130,10 +132,12 @@ function Index() {
             <p className="mb-6 text-muted-foreground">Cole os textos completos para um resultado mais preciso.</p>
             <div className="grid gap-6 lg:grid-cols-2">
               <Field id="job" label="Descrição da vaga" placeholder="Cole aqui a descrição completa da vaga: responsabilidades, requisitos, diferenciais..." value={job} onChange={setJob} />
-              <Field id="resume" label="Seu currículo" placeholder="Cole aqui o texto do seu currículo: resumo, experiências, formação, habilidades, contatos..." value={resume} onChange={setResume} />
+              <Field id="resume" label="Seu currículo" placeholder="Cole aqui o texto do seu currículo: resumo, experiências, formação, habilidades, contatos..." value={resume} onChange={setResume} disabled={isImporting}>
+                <ResumeImport onImport={setResume} onBusyChange={setIsImporting} />
+              </Field>
             </div>
             <div className="mt-6 flex justify-end">
-              <Button size="lg" className="w-full shadow-elegant sm:w-auto" onClick={onAnalyze} disabled={analyze.isPending}>
+              <Button size="lg" className="w-full shadow-elegant sm:w-auto" onClick={onAnalyze} disabled={analyze.isPending || isImporting}>
                 {analyze.isPending ? <><Loader2 className="animate-spin" /> Analisando...</> : <><Sparkles /> Analisar</>}
               </Button>
             </div>
@@ -242,14 +246,16 @@ function Index() {
   );
 }
 
-function Field(props: { id: string; label: string; placeholder: string; value: string; onChange: (v: string) => void }) {
+function Field(props: { id: string; label: string; placeholder: string; value: string; onChange: (v: string) => void; children?: React.ReactNode; disabled?: boolean }) {
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between">
         <Label htmlFor={props.id} className="text-base font-semibold">{props.label}</Label>
         <span className="text-xs text-muted-foreground">{props.value.length.toLocaleString("pt-BR")} caracteres</span>
       </div>
+      {props.children}
       <Textarea id={props.id} placeholder={props.placeholder} value={props.value} onChange={(e) => props.onChange(e.target.value)}
+        disabled={props.disabled}
         className="min-h-[280px] resize-y bg-card text-sm shadow-sm sm:min-h-[380px]" />
     </div>
   );
