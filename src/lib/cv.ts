@@ -11,12 +11,22 @@ export type KeywordCategory = "tecnica" | "comportamental" | "ferramenta" | "for
 export interface Analysis {
   score: number;
   summary: string;
+  strengths: string[];
   found: { term: string; category: KeywordCategory }[];
   missing: { term: string; category: KeywordCategory }[];
   suggestions: { kind: "reescrita" | "lacuna"; text: string }[];
 }
 
 export type Result<T> = { ok: true; data: T } | { ok: false; error: string };
+
+export const analysisOutputSchema = z.object({
+  score: z.number().int().min(0).max(100),
+  summary: z.string().min(1),
+  strengths: z.array(z.string().min(1)),
+  found: z.array(z.object({ term: z.string(), category: z.enum(["tecnica", "comportamental", "ferramenta", "formacao"]) })),
+  missing: z.array(z.object({ term: z.string(), category: z.enum(["tecnica", "comportamental", "ferramenta", "formacao"]) })),
+  suggestions: z.array(z.object({ kind: z.enum(["reescrita", "lacuna"]), text: z.string() })),
+});
 
 const STOP = new Set(
   "para com como mais pela pelo pelos pelas entre sobre desde onde quando também muito muitos muitas este esta estes estas esse essa isso aqui todo toda todos todas sendo será cada qual quais their with from that this have will your about into".split(

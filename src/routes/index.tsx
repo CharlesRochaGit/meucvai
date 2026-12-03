@@ -4,7 +4,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 import {
-  AlertTriangle, ArrowLeft, CheckCircle2, ClipboardList, Download, FileText, Lightbulb,
+  AlertTriangle, ArrowLeft, CheckCircle2, ClipboardList, Copy, Download, FileText, Lightbulb,
   Loader2, PenLine, ShieldCheck, Sparkles, Target, XCircle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -15,8 +15,10 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScoreRing } from "@/components/cv/ScoreRing";
 import { ResumeImport } from "@/components/cv/ResumeImport";
+import { JobImport } from "@/components/cv/JobImport";
+import { importJobLink } from "@/lib/job.functions";
 import { analyzeCv, optimizeCv } from "@/lib/cv.functions";
-import { cvInputSchema, type Analysis, type KeywordCategory } from "@/lib/cv";
+import { cvInputSchema, findUnsupportedTerms, type Analysis, type KeywordCategory } from "@/lib/cv";
 import { downloadResumePdf } from "@/lib/pdf";
 
 export const Route = createFileRoute("/")({
@@ -50,6 +52,7 @@ function Index() {
   const [job, setJob] = useState("");
   const [resume, setResume] = useState("");
   const [isImporting, setIsImporting] = useState(false);
+  const [isImportingJob, setIsImportingJob] = useState(false);
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
   const [optimized, setOptimized] = useState<{ text: string; unsupported: string[] } | null>(null);
   const formRef = useRef<HTMLDivElement>(null);
@@ -57,6 +60,7 @@ function Index() {
 
   const analyzeFn = useServerFn(analyzeCv);
   const optimizeFn = useServerFn(optimizeCv);
+  const importLinkFn = useServerFn(importJobLink);
   const analyze = useMutation({ mutationFn: analyzeFn });
   const optimize = useMutation({ mutationFn: optimizeFn });
 
@@ -131,13 +135,15 @@ function Index() {
             <h2 className="mb-1 text-2xl font-bold">Comece a análise</h2>
             <p className="mb-6 text-muted-foreground">Cole os textos completos para um resultado mais preciso.</p>
             <div className="grid gap-6 lg:grid-cols-2">
-              <Field id="job" label="Descrição da vaga" placeholder="Cole aqui a descrição completa da vaga: responsabilidades, requisitos, diferenciais..." value={job} onChange={setJob} />
+              <Field id="job" label="Descrição da vaga" placeholder="Cole aqui a descrição completa da vaga: responsabilidades, requisitos, diferenciais..." value={job} onChange={setJob} disabled={isImportingJob}>
+                <JobImport onImport={setJob} onBusyChange={setIsImportingJob} importLink={(url) => importLinkFn({ data: { url } })} />
+              </Field>
               <Field id="resume" label="Seu currículo" placeholder="Cole aqui o texto do seu currículo: resumo, experiências, formação, habilidades, contatos..." value={resume} onChange={setResume} disabled={isImporting}>
                 <ResumeImport onImport={setResume} onBusyChange={setIsImporting} />
               </Field>
             </div>
             <div className="mt-6 flex justify-end">
-              <Button size="lg" className="w-full shadow-elegant sm:w-auto" onClick={onAnalyze} disabled={analyze.isPending || isImporting}>
+              <Button size="lg" className="w-full shadow-elegant sm:w-auto" onClick={onAnalyze} disabled={analyze.isPending || isImporting || isImportingJob}>
                 {analyze.isPending ? <><Loader2 className="animate-spin" /> Analisando...</> : <><Sparkles /> Analisar</>}
               </Button>
             </div>
@@ -160,6 +166,10 @@ function Index() {
                 <KeywordCard title="Palavras-chave ausentes" icon={<XCircle className="size-5 text-destructive" />} items={analysis.missing} />
               </div>
             </div>
+            {analysis.strengths.length > 0 && <Card>
+              <CardHeader><CardTitle className="flex items-center gap-2"><CheckCircle2 className="size-5 text-success" />Pontos fortes</CardTitle></CardHeader>
+              <CardContent><ul className="list-disc space-y-2 pl-5 text-sm">{analysis.strengths.map((strength, index) => <li key={index}>{strength}</li>)}</ul></CardContent>
+            </Card>}
             <Card>
               <CardHeader><CardTitle className="flex items-center gap-2"><Lightbulb className="size-5 text-primary" /> Sugestões de melhoria</CardTitle></CardHeader>
               <CardContent>
@@ -200,7 +210,13 @@ function Index() {
                 <h2 className="text-2xl font-bold sm:text-3xl">Currículo otimizado</h2>
                 <p className="text-muted-foreground">Revise, ajuste se quiser e baixe em PDF.</p>
               </div>
-              <Button size="lg" className="shadow-elegant" onClick={() => downloadResumePdf(optimized.text)}><Download /> Baixar PDF</Button>
+              <div className="flex flex-wrap gap-2">
+                <Button size="lg" variant="outline" onClick={async () => {
+                  try { await navigator.clipboard.writeText(optimized.text); toast.success("Currículo copiado."); }
+                  catch { toast.error("Não foi possível copiar. Selecione o texto na aba Editar."); }
+                }}><Copy />Copiar</Button>
+                <Button size="lg" className="shadow-elegant" onClick={() => downloadResumePdf(optimized.text).catch(() => toast.error("Não foi possível baixar o PDF. Tente novamente."))}><Download /> Baixar PDF</Button>
+              </div>
             </div>
             {optimized.unsupported.length > 0 ? (
               <div className="flex gap-3 rounded-lg border border-warning/40 bg-warning/10 p-4 text-sm">
@@ -225,7 +241,7 @@ function Index() {
               <TabsContent value="preview"><ResumePreview text={optimized.text} /></TabsContent>
               <TabsContent value="edit">
                 <Textarea aria-label="Editar currículo otimizado" className="min-h-[60vh] font-mono text-sm" value={optimized.text}
-                  onChange={(e) => setOptimized({ ...optimized, text: e.target.value })} />
+                  onChange={(e) => setOptimized({ text: e.target.value, unsupported: findUnsupportedTerms(resume, e.target.value, job) })} />
                 <p className="mt-2 text-xs text-muted-foreground">Use "## " para títulos de seção e "- " para itens.</p>
               </TabsContent>
               <TabsContent value="compare">

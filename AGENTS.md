@@ -35,3 +35,6 @@ use the editor.
 - Fabrication guard: findUnsupportedTerms in src/lib/cv.ts flags job terms added to the optimized resume; why: the app must never invent qualifications.
 - PDF is built in the browser with jsPDF (dynamic import), real text in one column; why: ATS-readable and SSR-safe.
 - Resume imports use dynamically loaded pdfjs-dist (local bundled worker) and mammoth browser extractRawText from user events; why: files stay in the browser and parsing libraries stay outside SSR execution.
+- Job images use lazy browser Tesseract OCR with a bundled worker and sequential recognition; why: multiple images stay local and feed the existing editable job field.
+- Job links use a validated HTTPS URL and Firecrawl through a server function, then extract only real job content with the existing AI model; why: no credentials leak or fictitious imports from blocked pages.
+- AI output is schema-validated and resume generation receives a separate factual audit before display; why: malformed results and unsupported qualifications must not silently become a finished resume.
