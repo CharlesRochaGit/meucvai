@@ -15,7 +15,7 @@ export async function extractResumeText(file: File): Promise<string> {
       const pdfjs = await import("pdfjs-dist");
       const worker = await import("pdfjs-dist/build/pdf.worker.min.mjs?url");
       pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
-      const task = pdfjs.getDocument({ data: new Uint8Array(buffer), isEvalSupported: false });
+      const task = pdfjs.getDocument({ data: new Uint8Array(buffer) });
       try {
         const document = await task.promise;
         const pages: string[] = [];
