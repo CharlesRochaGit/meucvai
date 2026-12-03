@@ -33,37 +33,29 @@ A proposta é oferecer uma ferramenta simples, acessível e intuitiva, que ajude
 
 ## Demonstração da aplicação
 
-### 1. Tela inicial
+### Tela inicial
 
-Apresentação da plataforma Meu CV AI.
+![Tela inicial](./documentos/imagens/Tela%20inicial.PNG)
 
-![Tela inicial](documentos/imagens/Tela%20inicial.PNG)
+### Inserção do currículo e vaga
 
-### 2. Entrada de currículo e vaga
+![Inserção do currículo e vaga](./documentos/imagens/insercao%20do%20CV%20e%20vaga.PNG)
 
-Área para inserir o currículo e a descrição da oportunidade.
+### Resultado da análise
 
-![Inserção de currículo e vaga](documentos/imagens/inser%C3%A7%C3%A3o%20do%20CV%20e%20vaga.PNG)
+![Resultado da análise 1](./documentos/imagens/resultado%201.PNG)
 
-### 3. Resultado da análise
+![Resultado da análise 2](./documentos/imagens/Resultado2.PNG)
 
-Visualização da compatibilidade entre o currículo e a vaga.
+![Resultado da análise 3](./documentos/imagens/resultado3.PNG)
 
-![Resultado da análise](documentos/imagens/resultado%201.PNG)
+### Currículo otimizado
 
-![Detalhes da análise](documentos/imagens/Resultado2.PNG)
+![Currículo otimizado](./documentos/imagens/otimizado.PNG)
 
-![Mais detalhes da análise](documentos/imagens/resultado3.PNG)
+### Tela inicial alternativa
 
-### 4. Currículo otimizado
-
-Visualização da versão otimizada do currículo para sistemas ATS.
-
-![Currículo otimizado](documentos/imagens/otimizado.PNG)
-
-### 5. Outra visualização da plataforma
-
-![Tela inicial alternativa](documentos/imagens/Tela%20inicial%202.PNG)
+![Tela inicial alternativa](./documentos/imagens/Tela%20inicial%202.PNG)
 
 ## Tecnologias utilizadas
 
