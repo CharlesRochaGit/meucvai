@@ -35,27 +35,27 @@ A proposta é oferecer uma ferramenta simples, acessível e intuitiva, que ajude
 
 ### Tela inicial
 
-![Tela inicial](./documentos/imagens/Tela%20inicial.PNG)
+![Tela inicial](./docs/images/Tela%20inicial.PNG)
 
 ### Inserção do currículo e vaga
 
-![Inserção do currículo e vaga](./documentos/imagens/insercao%20do%20CV%20e%20vaga.PNG)
+![Inserção do currículo e vaga](./docs/images/inser%C3%A7%C3%A3o%20do%20CV%20e%20vaga.PNG)
 
 ### Resultado da análise
 
-![Resultado da análise 1](./documentos/imagens/resultado%201.PNG)
+![Resultado da análise 1](./docs/images/resultado%201.PNG)
 
-![Resultado da análise 2](./documentos/imagens/Resultado2.PNG)
+![Resultado da análise 2](./docs/images/Resultado2.PNG)
 
-![Resultado da análise 3](./documentos/imagens/resultado3.PNG)
+![Resultado da análise 3](./docs/images/resultado3.PNG)
 
 ### Currículo otimizado
 
-![Currículo otimizado](./documentos/imagens/otimizado.PNG)
+![Currículo otimizado](./docs/images/otimizado.PNG)
 
 ### Tela inicial alternativa
 
-![Tela inicial alternativa](./documentos/imagens/Tela%20inicial%202.PNG)
+![Tela inicial alternativa](./docs/images/Tela%20inicial%202.PNG)
 
 ## Tecnologias utilizadas
 
