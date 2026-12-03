@@ -41,7 +41,7 @@ A proposta é oferecer uma ferramenta simples, acessível e intuitiva, que ajude
 
 ### Inserção do currículo e vaga
 
-![Inserção do currículo e vaga](./docs/images/insercao%20do%20CV%20e%20vaga.PNG)
+![Inserção do currículo e vaga](./docs/images/insercao%20do%20cv%20e%20vaga.PNG)
 
 ### Resultado da análise
 
