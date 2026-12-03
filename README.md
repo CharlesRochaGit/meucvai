@@ -36,10 +36,12 @@ A proposta é oferecer uma ferramenta simples, acessível e intuitiva, que ajude
 ### Tela inicial
 
 ![Tela inicial](./docs/images/Tela%20inicial.PNG)
+![Tela inicial](./docs/images/Tela%20inicial%202.PNG)
+
 
 ### Inserção do currículo e vaga
 
-![Inserção do currículo e vaga](./docs/images/inser%C3%A7%C3%A3o%20do%20CV%20e%20vaga.PNG)
+![Inserção do currículo e vaga](./docs/images/insercao%20do%20CV%20e%20vaga.PNG)
 
 ### Resultado da análise
 
@@ -53,9 +55,7 @@ A proposta é oferecer uma ferramenta simples, acessível e intuitiva, que ajude
 
 ![Currículo otimizado](./docs/images/otimizado.PNG)
 
-### Tela inicial alternativa
 
-![Tela inicial alternativa](./docs/images/Tela%20inicial%202.PNG)
 
 ## Tecnologias utilizadas
 
